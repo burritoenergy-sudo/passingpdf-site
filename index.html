@@ -3,67 +3,268 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PassingPDF: accessible PDFs that pass validation</title>
-<meta name="description" content="PDF/UA-1 and WCAG 2.1 AA document remediation for public agencies facing ADA Title II deadlines. Every file comes with a veraPDF validation report.">
+<title>PassingPDF | Accessible PDFs for public agencies, validated to PDF/UA</title>
+<meta name="description" content="We remediate agendas, minutes, budgets, forms and notices to PDF/UA-1 and WCAG 2.1 AA for cities, counties, colleges and special districts facing the ADA Title II deadlines. Every file ships with a validation report.">
+<meta property="og:title" content="PassingPDF: accessible PDFs that pass validation">
+<meta property="og:description" content="PDF/UA-1 and WCAG 2.1 AA remediation for public agencies. Every file ships with proof.">
+<meta property="og:url" content="https://passingpdf.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b4f9c'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
-:root{--ink:#14213d;--muted:#4a5568;--accent:#0b5cad;--bg:#ffffff;--soft:#f3f6fa}
-*{box-sizing:border-box}body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
-a{color:var(--accent)}a:focus,button:focus{outline:3px solid #f5a623;outline-offset:2px}
-.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px}
-header,main,footer{max-width:860px;margin:0 auto;padding:0 20px}
-header{padding-top:28px;font-weight:700;font-size:20px}
-h1{font-size:2.1rem;line-height:1.2;margin:28px 0 12px}h2{margin-top:44px;font-size:1.4rem}
-.lead{font-size:1.15rem;color:var(--muted)}
-.cta{display:inline-block;background:var(--accent);color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:600;margin-top:12px}
-.box{background:var(--soft);border-radius:8px;padding:16px 20px}
-table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px;border-bottom:1px solid #d5dde8}
-footer{margin:56px auto 32px;color:var(--muted);font-size:.95rem}
+:root{--ink:#101b33;--muted:#475569;--brand:#0b4f9c;--brand-2:#0e7a5f;--line:#dbe3ee;--soft:#f4f7fb;--warm:#fff8e6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible{outline:3px solid #f59e0b;outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0}.skip:focus{left:12px;top:12px;background:#fff;padding:10px 14px;z-index:10;border:2px solid var(--brand)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* header */
+header.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none}
+.logo svg{width:30px;height:30px}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
+nav a:hover{color:var(--brand)}
+.btn{display:inline-block;background:var(--brand);color:#fff;padding:13px 22px;border-radius:8px;text-decoration:none;font-weight:700}
+.btn:hover{background:#093f7c}
+.btn.ghost{background:#fff;color:var(--brand);border:2px solid var(--brand)}
+.btn.small{padding:9px 16px;font-size:.92rem}
+@media(max-width:760px){nav ul{display:none}}
+/* hero */
+.hero{background:linear-gradient(180deg,#eef4fb 0%,#fff 100%);padding:72px 0 56px}
+.hero .grid{display:grid;grid-template-columns:1.25fr .9fr;gap:48px;align-items:center}
+.eyebrow{display:inline-block;background:var(--warm);border:1px solid #f3d48a;color:#7a5200;font-weight:700;font-size:.85rem;padding:5px 12px;border-radius:999px}
+h1{font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.12;margin:18px 0 16px;letter-spacing:-.02em}
+.lead{font-size:1.2rem;color:var(--muted);max-width:40ch}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.report{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(16,27,51,.10);padding:22px}
+.report h2{font-size:1rem;margin:0 0 12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:.98rem}
+.pill{font-weight:800;font-size:.82rem;padding:4px 10px;border-radius:999px}
+.fail{background:#fde8e8;color:#9b1c1c}.pass{background:#def7ec;color:#03543f}
+.report p{font-size:.85rem;color:var(--muted);margin:12px 0 0}
+@media(max-width:860px){.hero .grid{grid-template-columns:1fr}}
+/* sections */
+section{padding:64px 0}
+section.alt{background:var(--soft)}
+h2.title{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 10px;letter-spacing:-.01em}
+.sub{color:var(--muted);max-width:62ch;margin:0 0 32px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
+.card h3{margin:6px 0 8px;font-size:1.12rem}
+.card p{margin:0;color:var(--muted);font-size:.97rem}
+.icon{width:40px;height:40px;border-radius:10px;background:#e6eef9;display:grid;place-items:center}
+.icon svg{width:22px;height:22px;stroke:var(--brand);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:8px}
+.date{border-left:5px solid var(--brand);background:#fff;padding:18px 20px;border-radius:0 10px 10px 0}
+.date strong{display:block;font-size:1.5rem}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 22px 22px 22px;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;margin-bottom:10px}
+.steps h3{margin:0 0 6px;font-size:1.08rem}.steps p{margin:0;color:var(--muted);font-size:.96rem}
+.check{list-style:none;padding:0;margin:0;columns:2;column-gap:32px}
+.check li{padding-left:30px;position:relative;margin:0 0 10px;break-inside:avoid}
+.check li::before{content:"";position:absolute;left:0;top:.35em;width:18px;height:18px;border-radius:50%;background:var(--brand-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' stroke='white' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
+@media(max-width:700px){.check{columns:1}}
+.example{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ex{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
+.ex h3{margin:0 0 4px}
+.ex ul{margin:10px 0 14px;padding-left:20px;color:var(--muted);font-size:.96rem}
+@media(max-width:760px){.example{grid-template-columns:1fr}}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.price{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
+.price.feature{border:2px solid var(--brand);box-shadow:0 12px 28px rgba(11,79,156,.12)}
+.price h3{margin:0 0 4px;font-size:1.1rem}
+.amt{font-size:2.2rem;font-weight:800;margin:6px 0 2px}
+.amt small{font-size:1rem;color:var(--muted);font-weight:600}
+.price p{color:var(--muted);margin:6px 0 0;font-size:.95rem}
+.note{margin-top:18px;color:var(--muted);font-size:.95rem}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--muted);margin:10px 0 0}
+.final{background:var(--brand);color:#fff;border-radius:18px;padding:44px;text-align:center}
+.final h2{margin:0 0 10px;font-size:clamp(1.5rem,3vw,2rem)}
+.final p{margin:0 auto 22px;max-width:56ch;color:#dbe7f7}
+.final .btn{background:#fff;color:var(--brand)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header>PassingPDF</header>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="top">
+ <div class="wrap">
+  <a class="logo" href="#top" aria-label="PassingPDF home">
+   <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0b4f9c"/><path d="M9 16.5l4.5 4.5L23 11.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   PassingPDF
+  </a>
+  <nav aria-label="Main">
+   <ul>
+    <li><a href="#who">Who we serve</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#proof">Proof</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+   </ul>
+  </nav>
+  <a class="btn small" href="mailto:hello@passingpdf.com?subject=Free%20sample%20fix">Free sample</a>
+ </div>
+</header>
+
 <main id="main">
-<h1>Accessible PDFs that pass validation, not just "tagged"</h1>
-<p class="lead">State and local governments must make posted documents meet WCAG 2.1 AA under the ADA Title II rule: by 26 April 2027 for entities serving 50,000 people or more, and by 26 April 2028 for smaller ones. Most posted PDFs are already tagged by Word or Acrobat and still fail the PDF/UA standard. We fix them and prove it.</p>
-<a class="cta" href="mailto:hello@passingpdf.com?subject=Free%20sample%20request">Request a free sample fix</a>
-
-<h2>How it works</h2>
-<ol>
-<li>Send us a file or a link to a document you have posted.</li>
-<li>We return the fixed file plus a veraPDF validation report, usually within 2 business days.</li>
-<li>Pay per page, or use a monthly plan for new agendas, minutes and notices.</li>
-</ol>
-
-<h2>A real example</h2>
-<div class="box">
-<p>A city's posted events calendar was tagged, but failed 7 PDF/UA-1 rule types in veraPDF and showed meeting days by colour only. Our version passes and states each meaning in text.</p>
-<p><a href="examples/before-city-calendar.pdf">Original file (PDF)</a> · <a href="examples/after-city-calendar.pdf">Fixed file (PDF)</a></p>
+<div class="hero" id="top">
+ <div class="wrap grid">
+  <div>
+   <span class="eyebrow">ADA Title II deadline: April 26, 2027</span>
+   <h1>Accessible PDFs that pass validation, not just "tagged"</h1>
+   <p class="lead">We fix the agendas, minutes, budgets, forms and notices that public agencies post online, so they meet PDF/UA-1 and WCAG 2.1 AA. Every file comes back with a validation report you can check yourself.</p>
+   <div class="cta-row">
+    <a class="btn" href="mailto:hello@passingpdf.com?subject=Free%20sample%20fix">Get one document fixed free</a>
+    <a class="btn ghost" href="#proof">See a real example</a>
+   </div>
+  </div>
+  <div class="report" role="img" aria-label="Example validation summary: the original city calendar failed 7 PDF/UA rule types; the PassingPDF version passes all checks and states colour meanings in text.">
+   <h2>Validation summary</h2>
+   <div class="row"><span>Original city calendar (tagged in Word)</span><span class="pill fail">FAIL · 7 rule types</span></div>
+   <div class="row"><span>PassingPDF version</span><span class="pill pass">PASS · PDF/UA-1</span></div>
+   <div class="row"><span>Colour-only meanings</span><span class="pill pass">Written as text</span></div>
+   <p>Checked with veraPDF, the free, open-source PDF/UA validator, plus a manual review.</p>
+  </div>
+ </div>
 </div>
 
-<h2>Pricing (USD)</h2>
-<table>
-<caption class="skip">Prices</caption>
-<thead><tr><th scope="col">Service</th><th scope="col">Price</th></tr></thead>
-<tbody>
-<tr><td>Standard pages</td><td>$3 per page</td></tr>
-<tr><td>Tables, scans needing OCR, complex layouts</td><td>$6 per page</td></tr>
-<tr><td>Fillable forms</td><td>Quoted per form</td></tr>
-<tr><td>Monthly plan: up to 100 new pages, 2-business-day turnaround</td><td>$250 per month</td></tr>
-</tbody>
-</table>
-<p>Minimum order $150. Rework is free until each file passes.</p>
+<section aria-labelledby="deadline-h">
+ <div class="wrap">
+  <h2 class="title" id="deadline-h">The deadlines are fixed</h2>
+  <p class="sub">The U.S. Department of Justice's ADA Title II rule requires state and local government web content, including posted PDFs, to meet WCAG 2.1 Level AA.</p>
+  <div class="dates">
+   <div class="date"><strong>April 26, 2027</strong>Public entities serving a population of 50,000 or more</div>
+   <div class="date"><strong>April 26, 2028</strong>Smaller public entities and special districts</div>
+   <div class="date"><strong>Every week after</strong>Each new agenda, packet and notice you post must also be accessible</div>
+  </div>
+ </div>
+</section>
 
-<h2>Questions</h2>
-<p><strong>Which checker do you use?</strong> veraPDF for PDF/UA-1, a free open-source validator you can rerun yourself, plus a manual review of reading order, alternative text, table headers, language and colour-only meaning.</p>
-<p><strong>How is the work done?</strong> With AI-assisted tools. Every file is machine-validated and reviewed before delivery.</p>
-<p><strong>Scanned documents?</strong> Yes: OCR plus manual review.</p>
-<p><strong>Do you keep our files?</strong> We delete them 30 days after delivery unless you ask otherwise.</p>
-<p><strong>Is this a legal guarantee?</strong> No. We provide technical conformance evidence, not legal advice. Liability is limited to fees paid.</p>
+<section class="alt" id="who" aria-labelledby="who-h">
+ <div class="wrap">
+  <h2 class="title" id="who-h">Who we serve</h2>
+  <p class="sub">Clerks, ADA coordinators, communications teams and IT staff at public bodies that publish a steady stream of documents.</p>
+  <div class="cards">
+   <div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></div><h3>Cities and counties</h3><p>Council and commission agendas, packets, minutes, ordinances, budgets and public notices.</p></div>
+   <div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></div><h3>Public colleges and universities</h3><p>Board materials, policies, catalogs, forms and course documents.</p></div>
+   <div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12"/><path d="M9 20v-5h6v5M9 11h6"/></svg></div><h3>School districts</h3><p>Board agendas, handbooks, newsletters, enrollment and permission forms.</p></div>
+   <div class="card"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v6M5 9h14l-2 12H7z"/></svg></div><h3>Special districts and authorities</h3><p>Transit, water, utility, library, park and fire districts.</p></div>
+  </div>
+ </div>
+</section>
 
-<h2>Contact</h2>
-<p><a href="mailto:hello@passingpdf.com">hello@passingpdf.com</a></p>
+<section id="how" aria-labelledby="how-h">
+ <div class="wrap">
+  <h2 class="title" id="how-h">How it works</h2>
+  <p class="sub">No software to install and no staff training. Send files, get back accessible files and the evidence.</p>
+  <ol class="steps">
+   <li><h3>Send a file or a link</h3><p>Email a document, a folder or the web page where it is posted.</p></li>
+   <li><h3>We remediate it</h3><p>Structure, reading order, headings, tables, alt text, language, links and metadata are fixed, and the wording stays exactly as yours.</p></li>
+   <li><h3>We prove it</h3><p>Every file is run through veraPDF for PDF/UA-1 and reviewed against a manual checklist before it goes back to you.</p></li>
+   <li><h3>You post it</h3><p>Usually within 2 business days. If anything fails, rework is free until it passes.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section class="alt" aria-labelledby="what-h">
+ <div class="wrap">
+  <h2 class="title" id="what-h">What we check on every file</h2>
+  <p class="sub">Automated validation catches what machines can see. A person checks the rest.</p>
+  <ul class="check">
+   <li>Valid tag structure and logical reading order</li>
+   <li>Real headings, lists and table headers</li>
+   <li>Alternative text for meaningful images, decorative items marked</li>
+   <li>Document language and title set</li>
+   <li>Links with clear descriptions</li>
+   <li>No meaning carried by colour alone</li>
+   <li>Embedded fonts and correct text encoding</li>
+   <li>Scanned pages converted to real text (OCR) and proofread</li>
+   <li>Fillable form fields labelled and in order</li>
+   <li>PDF/UA identifier and metadata</li>
+  </ul>
+ </div>
+</section>
+
+<section id="proof" aria-labelledby="proof-h">
+ <div class="wrap">
+  <h2 class="title" id="proof-h">A real example</h2>
+  <p class="sub">A small city's posted events calendar. It had been tagged when exported from Word, which is how most public PDFs look today, and it still failed the standard.</p>
+  <div class="example">
+   <div class="ex">
+    <h3>Before</h3>
+    <span class="pill fail">FAIL · 7 PDF/UA-1 rule types</span>
+    <ul>
+     <li>Content not tagged or marked as decoration</li>
+     <li>Meeting days shown by colour only</li>
+     <li>Missing PDF/UA identification and title display</li>
+    </ul>
+    <a href="examples/before-city-calendar.pdf">Download original (PDF)</a>
+   </div>
+   <div class="ex">
+    <h3>After</h3>
+    <span class="pill pass">PASS · PDF/UA-1</span>
+    <ul>
+     <li>Full tag structure in reading order</li>
+     <li>Each colour's meaning written out in text</li>
+     <li>Title, language and PDF/UA metadata set</li>
+    </ul>
+    <a href="examples/after-city-calendar.pdf">Download fixed version (PDF)</a>
+   </div>
+  </div>
+  <p class="note">Run either file through <a href="https://verapdf.org/">veraPDF</a> yourself to see the result.</p>
+ </div>
+</section>
+
+<section class="alt" id="pricing" aria-labelledby="pricing-h">
+ <div class="wrap">
+  <h2 class="title" id="pricing-h">Simple pricing (USD)</h2>
+  <p class="sub">Priced per page, so you can fix your highest-traffic documents first and budget the rest.</p>
+  <div class="prices">
+   <div class="price"><h3>Standard pages</h3><div class="amt">$3 <small>/ page</small></div><p>Text documents such as agendas, minutes, notices and policies.</p></div>
+   <div class="price"><h3>Complex pages</h3><div class="amt">$6 <small>/ page</small></div><p>Data tables, scans that need OCR, multi-column and design-heavy layouts.</p></div>
+   <div class="price feature"><h3>Monthly plan</h3><div class="amt">$250 <small>/ month</small></div><p>Up to 100 new pages a month, such as each meeting's agenda and minutes, with 2-business-day turnaround.</p></div>
+  </div>
+  <p class="note">Fillable forms are quoted per form. Minimum order $150. Rework is free until each file passes. We invoice, and can register as a vendor with your agency.</p>
+ </div>
+</section>
+
+<section id="faq" aria-labelledby="faq-h">
+ <div class="wrap">
+  <h2 class="title" id="faq-h">Questions</h2>
+  <details><summary>Which standard do you work to?</summary><p>PDF/UA-1 (ISO 14289-1), validated with veraPDF, and the document-related success criteria of WCAG 2.1 Level AA, which is the standard named in the ADA Title II rule.</p></details>
+  <details><summary>Our PDFs are already tagged. Why would they fail?</summary><p>Tagging on export is a start, but most exported files still have untagged content, missing metadata, broken reading order, unlabelled links or colour-only meaning. Validation shows exactly what is missing.</p></details>
+  <details><summary>Do you change our wording?</summary><p>No. We change structure and technical properties, not content. We compare the text of every fixed file against the original before delivery.</p></details>
+  <details><summary>How is the work done?</summary><p>With AI-assisted tools that rebuild document structure, followed by automated validation and a manual review of every file.</p></details>
+  <details><summary>Can you handle scanned documents?</summary><p>Yes. We convert scans to real text with OCR, proofread the result and tag it.</p></details>
+  <details><summary>What happens to our files?</summary><p>They are used only to do the work and are deleted 30 days after delivery, unless you ask us to keep them.</p></details>
+  <details><summary>Is this a guarantee of legal compliance?</summary><p>No. We provide technical conformance evidence for each file, not legal advice. Liability is limited to fees paid.</p></details>
+ </div>
+</section>
+
+<section aria-labelledby="cta-h">
+ <div class="wrap">
+  <div class="final">
+   <h2 id="cta-h">Send us one document. We'll fix it free.</h2>
+   <p>Pick any PDF your agency has posted. We'll return the accessible version and its validation report, with no obligation.</p>
+   <a class="btn" href="mailto:hello@passingpdf.com?subject=Free%20sample%20fix">hello@passingpdf.com</a>
+  </div>
+ </div>
+</section>
 </main>
-<footer>© 2026 PassingPDF</footer>
+
+<footer>
+ <div class="wrap">
+  <span>© 2026 PassingPDF</span>
+  <span><a href="mailto:hello@passingpdf.com">hello@passingpdf.com</a></span>
+ </div>
+</footer>
 </body>
 </html>
