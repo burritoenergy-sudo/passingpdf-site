@@ -1,4 +1,4 @@
-veraPDF 1.28.2 PDF/UA-1
+veraPDF 1.28.2, PDF/UA-1 profile, run 2026-12-12
 == Original
 isCompliant="false"
 7.1-8 x1: The Catalog dictionary of a conforming file shall contain the Metadata key whose value is a metadata stream as
@@ -9,4 +9,5 @@ isCompliant="false"
 7.2-34 x428: Natural language for text in page content shall be determined
 == PassingPDF version
 isCompliant="true"
-== Notes: 4 images with alt text (logo, floor plan, 2 signatures); footnotes moved to a Notes section; running 'Attachment I Page x of 7' headers dropped.
+== Text check
+orig words 2790 fixed 2751 missing 40 extra 1

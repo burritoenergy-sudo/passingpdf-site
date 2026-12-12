@@ -15,4 +15,4 @@ isCompliant="false"
 == PassingPDF version
 isCompliant="true"
 == Text check
-orig words 1307 fixed 1281 missing 26 extra 0
+orig words 1307 fixed 1284 missing 24 extra 1
