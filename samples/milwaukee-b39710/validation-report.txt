@@ -1,0 +1,14 @@
+veraPDF 1.28.2, PDF/UA-1 profile, run 2026-12-12
+== Original
+isCompliant="false"
+7.2-34 x75: Natural language for text in page content shall be determined
+7.1-11 x1: The logical structure of the conforming file shall be described by a structure hierarchy rooted in the StructT
+6.1-1 x1: The file header shall consist of "%PDF-1.n" followed by a single EOL marker, where 'n' is a single digit numbe
+7.1-3 x81: Content shall be marked as Artifact or tagged as real content
+7.1-8 x1: The Catalog dictionary of a conforming file shall contain the Metadata key whose value is a metadata stream as
+6.2-1 x1: The document catalog dictionary shall include a MarkInfo dictionary containing an entry, Marked, whose value s
+7.1-10 x1: The document catalog dictionary shall include a ViewerPreferences dictionary containing a DisplayDocTitle key,
+== PassingPDF version
+isCompliant="true"
+== Text check
+orig words 569 fixed 548 missing 21 extra 0

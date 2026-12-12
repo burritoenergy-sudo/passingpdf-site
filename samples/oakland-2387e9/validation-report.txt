@@ -1,0 +1,18 @@
+veraPDF 1.28.2, PDF/UA-1 profile, run 2026-12-12
+== Original
+isCompliant="false"
+7.18.5-2 x21: Links shall contain an alternate description via their Contents key as described in ISO 32000-1:2008, 14.9.3
+7.2-34 x307: Natural language for text in page content shall be determined
+7.18.3-1 x4: Every page on which there is an annotation shall contain in its page dictionary the key Tabs, and its value sh
+7.18.5-1 x21: Links shall be tagged according to ISO 32000-1:2008, 14.8.4.4.2, Link Element
+7.18.1-2 x21: An annotation (except Widget annotations or hidden annotations, or those having rectangle outside the crop-box
+7.1-10 x1: The document catalog dictionary shall include a ViewerPreferences dictionary containing a DisplayDocTitle key,
+6.2-1 x1: The document catalog dictionary shall include a MarkInfo dictionary containing an entry, Marked, whose value s
+7.1-11 x1: The logical structure of the conforming file shall be described by a structure hierarchy rooted in the StructT
+6.1-1 x1: The file header shall consist of "%PDF-1.n" followed by a single EOL marker, where 'n' is a single digit numbe
+7.1-8 x1: The Catalog dictionary of a conforming file shall contain the Metadata key whose value is a metadata stream as
+7.1-3 x366: Content shall be marked as Artifact or tagged as real content
+== PassingPDF version
+isCompliant="true"
+== Text check
+orig words 2134 fixed 1987 missing 147 extra 0

@@ -1,0 +1,9 @@
+veraPDF 1.28.2, PDF/UA-1 profile, run 2026-12-12
+== Original
+isCompliant="false"
+7.18.5-2 x5: Links shall contain an alternate description via their Contents key as described in ISO 32000-1:2008, 14.9.3
+7.18.1-2 x5: An annotation (except Widget annotations or hidden annotations, or those having rectangle outside the crop-box
+== PassingPDF version
+isCompliant="true"
+== Text check
+orig words 259 fixed 259 missing 0 extra 0
